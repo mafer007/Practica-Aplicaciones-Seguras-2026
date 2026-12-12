@@ -47,13 +47,10 @@ def get_module(module_id: int):
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
 
 # Provocar un fallo a proposito
-from fastapi import Request
-
-@app.get("/prueba")
-def prueba(request: Request):
-    resultado = eval(request.query_params.get("x"))
+@app.get("/eval-prueba")
+def eval_prueba(x: str):
+    resultado = eval(x)
     return {"resultado": resultado}
-
 # Nuevo análisis de seguridad con SonarQube Cloud
 
 # Nuevo análisis de seguridad con SonarQube Cloud
