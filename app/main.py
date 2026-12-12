@@ -48,7 +48,6 @@ def get_module(module_id: int):
 
 # Provocar un fallo a proposito
 
-    return {"resultado": resultado}
 # Nuevo análisis de seguridad con SonarQube Cloud
 
 # Nuevo análisis de seguridad con SonarQube Cloud
