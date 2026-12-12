@@ -47,9 +47,7 @@ def get_module(module_id: int):
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
 
 # Provocar un fallo a proposito
-@app.get("/eval-prueba")
-def eval_prueba(x: str):
-    resultado = eval(x)
+
     return {"resultado": resultado}
 # Nuevo análisis de seguridad con SonarQube Cloud
 
