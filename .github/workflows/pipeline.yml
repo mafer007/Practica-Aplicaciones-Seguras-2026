@@ -44,7 +44,6 @@ jobs:
       - run: "pip install --only-binary=:all: pip-audit"
       - run: pip-audit -r requirements.txt
 
-
   imagen:
     needs: [sast, secretos, dependencias]
     runs-on: ubuntu-latest
@@ -62,6 +61,40 @@ jobs:
           name: imagen
           path: imagen.tar
           retention-days: 1
+
+#job puplicar
+  publicar:
+    needs: imagen
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: imagen
+      - name: Nombre de la imagen (en minúsculas)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}" >> "$GITHUB_ENV"
+      - run: docker load -i imagen.tar
+      - run: docker tag app:${{ github.sha }} "$IMAGE"
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: docker push "$IMAGE"
+
+
+
+
+
+
+
+
+
+          
 
 
 
