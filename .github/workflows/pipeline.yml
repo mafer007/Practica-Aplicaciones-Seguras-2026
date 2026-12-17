@@ -16,6 +16,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
+          
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      
+      - name: Instalar dependencias
+        run: "pip install --only-binary=:all: --require-hashes -r requirements.txt"
+      
+      - name: Generar cobertura
+        run: python -m pytest --cov=app --cov-report=xml:coverage.xml
+          
 
       - uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703
         env:
