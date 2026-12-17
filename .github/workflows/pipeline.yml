@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
       
       - name: Instalar dependencias
-        run: pip install -r requirements.txt pytest-cov
+        run: "pip install  --only-binary=:all: -require-hashes -r requirements.txt"
       
       - name: Generar cobertura
         run: python -m pytest --cov=app --cov-report=xml:coverage.xml
