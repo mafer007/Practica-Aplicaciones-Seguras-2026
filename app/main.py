@@ -9,8 +9,7 @@ logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(name)s %(message)s") 
 log = logging.getLogger("seguridad") 
  
-# Ejemplo: inicio de sesión fallido. Nunca la contraseña ni el token. 
-log.warning("login_fallido usuario=%r ruta=%s", usuario, request.path) 
+
 
 def build_catalog():
     with sqlite3.connect(":memory:") as database:
