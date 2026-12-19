@@ -27,17 +27,27 @@ jobs:
         run: | 
           H=$(curl -sS --retry 4 --retry-delay 20 --retry-all-errors -D - -o /dev/null "${APP_URL}/")
           falta=0 
-          for c in content-security-policy x-content-type-options \ 
-                   x-frame-options strict-transport-security; do 
+          for c in content-security-policy x-content-type-options x-frame-options strict-transport-security; do 
             grep -qi "^$c:" <<< "$H" || { echo "Falta: $c"; falta=1; } 
-          done 
-          exit $falta 
- 
+          
   reescaneo: 
     runs-on: ubuntu-latest 
     steps: 
       - name: Trivy sobre la imagen en producción 
         run: | 
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:produccion" 
-          docker run --rm aquasec/trivy:0.57.1 image --exit-code 1 \ 
-            --severity CRITICAL,HIGH --ignore-unfixed "$IMAGE" 
+          docker run --rm aquasec/trivy:0.57.1 image --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed "$IMAGE"
+
+
+
+
+
+
+
+
+
+          
+          done 
+          exit $falta 
+ 
+ 
