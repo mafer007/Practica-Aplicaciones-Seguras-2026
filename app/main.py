@@ -2,6 +2,7 @@ import sqlite3
 import logging 
 
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
 app = FastAPI(title="Aplicaciones Seguras UTP - Prueba de despliegue seguro en Render")
 
