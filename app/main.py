@@ -51,3 +51,21 @@ def get_module(module_id: int):
 # Nuevo análisis de seguridad con SonarQube Cloud
 
 # Nuevo análisis de seguridad con SonarQube Cloud
+
+
+pp.py (ejemplo con Flask) 
+@app.get("/health") 
+def health(): 
+    return {"status": "ok"}          # sin versiones, rutas ni datos internos 
+ 
+@app.after_request 
+def cabeceras_seguras(resp): 
+    resp.headers["Content-Security-Policy"] = "default-src 'self'" 
+    resp.headers["X-Content-Type-Options"] = "nosniff" 
+    resp.headers["X-Frame-Options"] = "DENY" 
+    resp.headers["Strict-Transport-Security"] = "max-age=31536000" 
+    return resp 
+
+
+
+
