@@ -25,7 +25,34 @@ def test_missing_module():
 def test_invalid_module_id():
     assert client.get("/modulos/abc").status_code == 422
 
-
 def test_offline_samples():
     assert len(huella_de_ficha_ficticia()) == 32
     assert 100000 <= codigo_de_demostracion() <= 999999
+
+
+def test_health():
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+def test_login_fallido():
+    response = client.post(
+        "/login",
+        json={"usuario": "invalido", "password": ""}
+    )
+    assert response.status_code == 401
+
+
+def test_cabeceras_seguridad():
+    response = client.get("/health")
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert "Content-Security-Policy" in response.headers
+    assert "Strict-Transport-Security" in response.headers
+
+
+
+
+
+
