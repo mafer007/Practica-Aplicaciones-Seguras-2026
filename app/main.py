@@ -1,7 +1,8 @@
 import sqlite3
+import os
 import logging 
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
 
