@@ -60,7 +60,7 @@ def get_module(module_id: int):
 # Nuevo análisis de seguridad con SonarQube Cloud
 
 
-pp.py (ejemplo con Flask) 
+ 
 @app.get("/health") 
 def health(): 
     return {"status": "ok"}          # sin versiones, rutas ni datos internos 
