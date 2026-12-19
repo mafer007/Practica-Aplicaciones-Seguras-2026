@@ -42,12 +42,3 @@ jobs:
 
 
 
-
-
-
-
-
-
-          
-          done 
-          exit $fa
