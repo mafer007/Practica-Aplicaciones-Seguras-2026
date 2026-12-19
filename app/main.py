@@ -72,7 +72,7 @@ def verificar(usuario: str, password: str) -> bool:
 @app.post("/login")
 def login(datos: LoginIn, request: Request):
     if not verificar(datos.usuario, datos.password):
-        log.warning("login_fallido usuario=%r ruta=%s", datos.usuario, request.url.path)
+        log.warning("login_fallido ruta=/login")
         raise HTTPException(status_code=401, detail="Credenciales inválidas")
     return {"status": "ok"}
 
