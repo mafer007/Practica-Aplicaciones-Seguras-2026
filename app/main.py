@@ -1,8 +1,14 @@
 import sqlite3
+import logging 
 
 from fastapi import FastAPI, HTTPException
 
 app = FastAPI(title="Aplicaciones Seguras UTP - Prueba de despliegue seguro en Render")
+
+logging.basicConfig(level=logging.INFO, 
+                    format="%(asctime)s %(levelname)s %(name)s %(message)s") 
+log = logging.getLogger("seguridad") 
+ 
 
 
 def build_catalog():
@@ -51,3 +57,21 @@ def get_module(module_id: int):
 # Nuevo análisis de seguridad con SonarQube Cloud
 
 # Nuevo análisis de seguridad con SonarQube Cloud
+
+
+ 
+@app.get("/health") 
+def health(): 
+    return {"status": "ok"}          # sin versiones, rutas ni datos internos 
+ 
+@app.middleware("http")
+async def cabeceras_seguras(request, call_next):
+    resp = await call_next(request)
+    resp.headers["Content-Security-Policy"] = "default-src 'self'"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return resp
+
+
+
