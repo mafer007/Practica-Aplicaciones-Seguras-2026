@@ -16,8 +16,7 @@ jobs:
         env: 
           APP_URL: ${{ vars.APP_URL }} 
         run: | 
-          curl -fsS --max-time 30 --retry 4 --retry-delay 20 \ 
-            --retry-all-errors "$APP_URL/health" 
+          curl -fsS --max-time 30 --retry 4 --retry-delay 20 --retry-all-errors "${APP_URL}/health"
  
   cabeceras: 
     runs-on: ubuntu-latest 
