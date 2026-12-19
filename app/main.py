@@ -52,13 +52,28 @@ def get_module(module_id: int):
         raise HTTPException(status_code=404, detail="Módulo inexistente")
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
 
-# Provocar un fallo a proposito
+# ---------- Login ----------
+class LoginIn(BaseModel):
+    usuario: str
+    password: str
 
-# Nuevo análisis de seguridad con SonarQube Cloud
 
-# Nuevo análisis de seguridad con SonarQube Cloud
+def verificar(usuario: str, password: str) -> bool:
+    return (
+        usuario == os.getenv("DEMO_USER", "admin")
+        and password == os.getenv("DEMO_PASS", "")
+        and password != ""
+    )
 
 
+@app.post("/login")
+def login(datos: LoginIn, request: Request):
+    if not verificar(datos.usuario, datos.password):
+        log.warning("login_fallido usuario=%r ruta=%s", datos.usuario, request.url.path)
+        raise HTTPException(status_code=401, detail="Credenciales inválidas")
+    return {"status": "ok"}
+
+# ---------- Health ----------
  
 @app.get("/health") 
 def health(): 
