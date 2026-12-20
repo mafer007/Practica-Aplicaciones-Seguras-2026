@@ -87,7 +87,7 @@ async def cabeceras_seguras(request, call_next):
     resp = await call_next(request)
     resp.headers["Content-Security-Policy"] = "default-src 'self'"
     resp.headers["X-Content-Type-Options"] = "nosniff"
-    resp.headers["X-Frame-Options"] = "DENY"
+    # resp.headers["X-Frame-Options"] = "DENY"
     resp.headers["Strict-Transport-Security"] = "max-age=31536000"
     return resp
 
