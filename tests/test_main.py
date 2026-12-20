@@ -47,7 +47,7 @@ def test_login_fallido():
 def test_cabeceras_seguridad():
     response = client.get("/health")
     assert response.headers["X-Content-Type-Options"] == "nosniff"
-    # assert response.headers["X-Frame-Options"] == "DENY"
+    assert response.headers["X-Frame-Options"] == "DENY"
     assert "Content-Security-Policy" in response.headers
     assert "Strict-Transport-Security" in response.headers
 
